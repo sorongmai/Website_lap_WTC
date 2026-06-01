@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Nike</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        nav {
+            background: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: #000;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #111;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff9900;
+        }
+
+        .about {
+            background: #fff;
+            margin-top: 30px;
+            padding: 60px;
+            border-radius: 10px;
+        }
+
+        .about h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #666;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .about img {
+            width: 100%;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        @media(max-width:900px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .about {
+                padding: 30px;
+            }
+
+            .about h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav>
+
+            <div class="logo">
+                <a href="../index.html">NIKE</a>
+            </div>
+
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="./about.html">ABOUT</a></li>
+                <li><a href="./shop.html">SHOP</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
+            </ul>
+
+        </nav>
+
+        <div class="about">
+
+            <h1>About Nike collections</h1>
+
+            <p>
+                Nike is one of the world's biggest sports brands.
+                We design shoes, clothing, and sports equipment
+                for athletes and fashion lovers.
+            </p>
+
+            <p>
+                Our mission is to bring inspiration and innovation
+                to every athlete in the world.
+            </p>
+
+            <div class="about-grid">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 1">
+
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 2">
+
+                <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 3">
+
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 4">
+
+                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 5">
+
+                <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 6">
+                <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 8">
+
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 9">
+
+                <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 10">
+
+                <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 11">
+
+                <img src="https://images.unsplash.com/photo-1579338559194-a162d19bf842?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 12">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1200&auto=format&fit=crop"
+                    alt="Nike Shoe 7">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <style>
+        .about {
+            padding: 60px 10%;
+            background: #f5f5f5;
+            text-align: center;
+        }
+
+        .about h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .about-grid {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .about-grid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .about-grid img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+
+    </div>
+
+    <footer>
+
+        <h2>NIKE</h2>
+
+        <p>© 2026 Nike Website</p>
+
+    </footer>
+
+    </div>
+
+</body>
+
+</html>

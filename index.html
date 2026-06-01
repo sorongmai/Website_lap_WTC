@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nike Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            margin-top: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: #000;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #111;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #ff9900;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: #ff9900;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 25px;
+            font-weight: bold;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px;
+            margin-top: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-text {
+            width: 45%;
+        }
+
+        .hero-text h1 {
+            font-size: 55px;
+            margin: 20px 0;
+        }
+
+        .hero-text p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff9900;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            width: 50%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.25));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .yellow-shape {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #ffbf00;
+            transform: rotate(45deg);
+            right: -120px;
+            bottom: -120px;
+        }
+
+        /* SECTIONS */
+
+        section {
+            background: #fff;
+            margin-top: 30px;
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* PRODUCTS */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-link {
+            text-decoration: none;
+            color: #111;
+        }
+
+        .product-card {
+            background: #fafafa;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            transition: 0.4s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .product-card h3 {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .product-card p {
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* COLLECTION */
+
+        .trend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .trend-grid img {
+            width: 100%;
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        .trend-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #000;
+            color: #fff;
+            margin-top: 40px;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #aaa;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-text,
+            .hero-image {
+                width: 100%;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .trend-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVBAR -->
+
+        <nav>
+
+            <div class="logo">
+                <a href="./index.html">NIKE</a>
+            </div>
+
+            <ul>
+                <li><a href="#man">MAN</a></li>
+                <li><a href="#woman">WOMAN</a></li>
+                <li><a href="#collections">COLLECTIONS</a></li>
+                <li><a href="./page/contact.html">CONTACT</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <span>🔍 SEARCH</span>
+                <span>🛒 CART</span>
+            </div>
+
+        </nav>
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <div class="hero-text">
+
+                <small>SPORT AND COLLECTION SHOSE </small>
+
+                <h1>New Jordan 6 Rings</h1>
+
+                <p>
+                    The Jordan 6 Rings Men's Shoe celebrates a legendary
+                    career with classic design lines and detailing.
+                </p>
+
+                <!-- BUTTON TO SHOP PAGE -->
+
+                <a href="./page/shop.html" class="btn">
+                    Buy Shoes
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5816.png">
+            </div>
+
+            <div class="yellow-shape"></div>
+
+        </div>
+
+        <!-- MAN -->
+
+        <section id="man">
+
+            <h2 class="section-title">MAN SHOES</h2>
+
+            <div class="products">
+
+                <a href="./page/shop.html" class="product-link">
+                    <div class="product-card">
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5816.png">
+
+                        <h3>Nike Jordan</h3>
+
+                        <p>$199.95</p>
+
+                    </div>
+                </a>
+
+                <div class="product-card">
+                    <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5817.png">
+
+                    <h3>Nike Pegasus</h3>
+
+                    <p>$159.95</p>
+
+                </div>
+
+                <div class="product-card">
+                    <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5820.png">
+
+                    <h3>Nike Sport</h3>
+
+                    <p>$179.95</p>
+
+                </div>
+
+                <div class="product-card">
+                    <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5819.png" alt="Nike Runner">
+                    <h3>Nike Runner</h3>
+                    <p>$169.95</p>
+                </div>
+                <!-- Shoe 2 -->
+                <div class="product-card">
+                    <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5821.png" alt="Nike Revolution">
+                    <h3>Nike Revolution</h3>
+                    <p>$149.95</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5824.png" alt="Nike Runner">
+                    <h3>Nike Runner</h3>
+                    <p>$189.95</p>
+                </div>
+
+
+        </section>
+
+        <!-- WOMAN -->
+
+        <section id="woman">
+
+            <h2 class="section-title">WOMAN SHOES</h2>
+
+            <div class="products">
+
+                <a href="./page/shop.html" class="product-link">
+
+                    <div class="product-card">
+
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5818.png">
+
+                        <h3>Nike Air Max</h3>
+
+                        <p>$149.95</p>
+
+                    </div>
+
+                </a>
+
+                <a href="./page/shop.html" class="product-link">
+
+                    <div class="product-card">
+
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5823.png">
+
+                        <h3>Nike React</h3>
+
+                        <p>$169.95</p>
+
+                    </div>
+
+                </a>
+
+                <a href="./page/shop.html" class="product-link">
+
+                    <div class="product-card">
+
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5822.png">
+
+                        <h3>Nike Pink Run</h3>
+
+                        <p>$139.95</p>
+
+                    </div>
+
+                </a>
+                <!-- Shoe 5 -->
+                <a href="./page/shop.html" class="product-link">
+                    <div class="product-card">
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5827.png"
+                            alt="Nike Flyknit">
+                        <h3>Nike Flyknit</h3>
+                        <p>$199.95</p>
+                    </div>
+                </a>
+                <!-- Shoe 7 -->
+                <a href="./page/shop.html" class="product-link">
+                    <div class="product-card">
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5826.png"
+                            alt="Nike Sport Women">
+                        <h3>Nike Sport Women</h3>
+                        <p>$189.50</p>
+                    </div>
+                </a>
+                <!-- Shoe 21 -->
+                <a href="./page/shop.html" class="product-link">
+                    <div class="product-card">
+                        <img src="https://pngimg.com/uploads/running_shoes/running_shoes_PNG5808.png"
+                            alt="Nike Light Walk">
+                        <h3>Nike Light Walk</h3>
+                        <p>$154.95</p>
+                    </div>
+                </a>
+
+        </section>
+
+    </div>
+
+    </section>
+
+    <!-- COLLECTION -->
+
+    <section id="collections">
+
+        <h2 class="section-title">COLLECTIONS</h2>
+
+        <div class="trend-grid">
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop"
+                alt="Nike Shoe 1">
+
+            <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop"
+                alt="Nike Shoe 2">
+
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1200&auto=format&fit=crop"
+                alt="Nike Shoe 3">
+
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1200&auto=format&fit=crop"
+                alt="Nike Shoe 4">
+
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1200&auto=format&fit=crop"
+                alt="Nike Shoe 5">
+
+            <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?q=80&w=1200&auto=format&fit=crop"
+                alt="Nike Shoe 6">
+            <img src="https://i.pinimg.com/1200x/78/a7/74/78a7745a54a0d3b5d9751e300dfc5478.jpg" alt="Nike Shoe 7">
+            <img src="https://i.pinimg.com/736x/41/fe/37/41fe374414168ff7921e1ee54396080f.jpg" alt="Nike Shoe 8" </div>
+
+    </section>
+
+    <style>
+        #collections {
+            padding: 60px 10%;
+            background: #f5f5f5;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .trend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .trend-grid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .trend-grid img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="section-title">CONTACT US</h2>
+
+        <div class="contact-box">
+
+            <p>Email: nike@email.com</p>
+
+            <p>Phone: +855 12 345 678 , +855 96 444 222</p>
+
+            <p>Location: Phnom Penh,Eon2, Cambodia</p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>NIKE</h2>
+
+        <p>© 2026 Nike Website. All Rights Reserved.</p>
+
+    </footer>
+
+    </div>
+
+</body>
+
+</html>
