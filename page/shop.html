@@ -71,6 +71,18 @@
             z-index: 1000;
         }
 
+        @media (max-width: 600px) {
+            .cart-box {
+                position: static;
+                margin: 20px auto;
+                width: calc(100% - 40px);
+                text-align: center;
+                right: auto;
+                top: auto;
+                border-radius: 8px;
+            }
+        }
+
         /* Header */
 
         .header {
@@ -441,21 +453,47 @@
             <!-- JavaScript -->
 
             <script>
-
                 let cart = 0;
 
-                function buyNow(product) {
-
-                    cart++;
-
-                    document.getElementById("cart-count").innerText = cart;
-
-                    alert(product + " added to cart!");
-
+                function updateCart() {
+                    const el = document.getElementById("cart-count");
+                    if (el) el.innerText = cart;
                 }
 
+                function buyNow(product) {
+                    cart++;
+                    updateCart();
+                    alert(product + " added to cart!");
+                }
+
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Ensure all product cards have a buy button and wire up handlers
+                    document.querySelectorAll('.product-card').forEach(card => {
+                        const nameEl = card.querySelector('h3');
+                        const name = nameEl ? nameEl.innerText.trim() : 'Item';
+
+                        let btn = card.querySelector('.buy-btn');
+                        if (!btn) {
+                            btn = document.createElement('button');
+                            btn.className = 'buy-btn';
+                            btn.textContent = 'Buy Now';
+                            card.appendChild(btn);
+                        }
+
+                        // Avoid attaching duplicate listeners
+                        if (!btn.dataset.hasListener) {
+                            btn.addEventListener('click', function (e) {
+                                e.stopPropagation();
+                                buyNow(name);
+                            });
+                            btn.dataset.hasListener = '1';
+                        }
+                    });
+                    // Set initial cart count
+                    updateCart();
+                });
             </script>
 
 </body>
 
-</html> can fix this code to can click for buy shose 
+</html>
